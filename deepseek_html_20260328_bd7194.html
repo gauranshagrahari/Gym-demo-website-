@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IronFist Gym | Body Banao, Confidence Badhao 💪</title>
+    <!-- Google Fonts + Font Awesome + Swiper + AOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            padding-top: 60px;
+        }
+
+        :root {
+            --neon-green: #00ff9d;
+            --neon-red: #ff3a5e;
+            --neon-blue: #0afff2;
+            --dark-card: #111111;
+        }
+
+        /* Slim Sticky Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.4);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff9d, #0afff2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+        @media (max-width: 768px) {
+            body { padding-top: 85px; }
+            .navbar { padding: 0.5rem 1rem; flex-direction: column; gap: 8px; }
+            .nav-links { gap: 1rem; }
+        }
+
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            z-index: 999;
+            background: linear-gradient(95deg, #ff3a5e, #ff6a3d);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 0 20px rgba(255, 58, 94, 0.6);
+            color: white;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: #25D366;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover, .sticky-cta:hover { transform: scale(1.05); }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: calc(100vh - 60px);
+            min-height: 550px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&h=900&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            animation: fadeInUp 1s ease;
+        }
+        .hero-content h1 span { color: var(--neon-green); }
+        .hero-buttons { margin-top: 2rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn-neon {
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 12px 32px;
+            font-weight: 800;
+            border-radius: 40px;
+            text-decoration: none;
+        }
+        .btn-neon:hover { background: var(--neon-green); color: black; box-shadow: 0 0 20px #00ff9d; }
+        .btn-solid { background: var(--neon-red); padding: 12px 32px; font-weight: 800; border-radius: 40px; color: white; text-decoration: none; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats */
+        .stats-row {
+            background: #0f0f0f;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2rem; color: var(--neon-green); }
+
+        /* Sections */
+        section { padding: 70px 24px; max-width: 1400px; margin: 0 auto; }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .section-title:after {
+            content: '';
+            width: 70px;
+            height: 3px;
+            background: var(--neon-green);
+            display: block;
+            margin: 10px auto 0;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .price-card, .trainer-card, .workout-card, .diet-card, .story-card {
+            background: var(--dark-card);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+        }
+        .price-card:hover, .trainer-card:hover { border-color: var(--neon-green); box-shadow: 0 0 20px rgba(0, 255, 157, 0.2); }
+        .price { font-size: 2rem; font-weight: 800; color: var(--neon-green); }
+        .trainer-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 2px solid var(--neon-green);
+        }
+        .trans-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .before-after {
+            background: #111;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+        }
+        .before, .after {
+            width: 50%;
+            position: relative;
+        }
+        .before img, .after img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        .before h4, .after h4 {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .before h4 { background: rgba(255, 58, 94, 0.9); }
+        .after h4 { background: rgba(0, 255, 157, 0.9); color: #000; }
+        
+        .testimonial-card {
+            background: #111;
+            padding: 2rem;
+            border-radius: 30px;
+            text-align: center;
+        }
+        .bmi-box {
+            background: #111;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 30px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            border-radius: 16px;
+            color: white;
+        }
+        button {
+            background: var(--neon-green);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .offer-banner {
+            background: linear-gradient(135deg, #ff3a5e, #ff8c42);
+            border-radius: 40px;
+            text-align: center;
+            padding: 2rem;
+        }
+        .faq-item {
+            background: #111;
+            margin-bottom: 1rem;
+            border-radius: 20px;
+        }
+        .faq-question {
+            padding: 1rem 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-answer {
+            padding: 0 1.2rem 1.2rem;
+            display: none;
+            color: #ccc;
+        }
+        .contact-form {
+            background: #111;
+            padding: 2rem;
+            border-radius: 30px;
+        }
+        iframe {
+            border-radius: 24px;
+            width: 100%;
+            height: 300px;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #222;
+        }
+        .contact-map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .contact-map-grid { grid-template-columns: 1fr; }
+            section { padding: 50px 20px; }
+            .before img, .after img { height: 220px; }
+        }
+        .swiper { padding: 1rem 0.5rem 2rem; }
+    </style>
+</head>
+<body>
+
+<!-- Slim Sticky Navbar -->
+<nav class="navbar">
+    <div class="logo">⚡ IRONFIST GYM</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#trainers">Trainers</a></li>
+        <li><a href="#transform">Transforms</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Floating CTAs with Updated WhatsApp Number -->
+<a href="#plans" class="sticky-cta"><i class="fas fa-dumbbell"></i> JOIN NOW</a>
+<a href="https://wa.me/917897464377?text=I%20want%20to%20join%20IronFist%20Gym%20-%20Claim%20my%20free%20trial%20%F0%9F%94%A5" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content" data-aos="fade-up">
+        <h1>Body Banao, <span>Confidence Badhao 💪</span></h1>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 1rem auto;">India's most aggressive transformation hub. Train like a beast.</p>
+        <div class="hero-buttons">
+            <a href="#plans" class="btn-neon">Join Now →</a>
+            <a href="#lead-form" class="btn-solid">Free Trial 🔥</a>
+        </div>
+    </div>
+</section>
+
+<!-- PSYCHOLOGY STATS -->
+<div class="stats-row" data-aos="zoom-in">
+    <div class="stat-item"><h3>1000+</h3><p>Transformations</p></div>
+    <div class="stat-item"><h3>🏆 20+</h3><p>Certified Trainers</p></div>
+    <div class="stat-item"><h3>₹ 999/-</h3><p>Affordable Plans Start</p></div>
+</div>
+
+<!-- Membership Plans -->
+<section id="plans" data-aos="fade-up">
+    <h2 class="section-title">Membership Plans 🔥</h2>
+    <div class="card-grid">
+        <div class="price-card"><h3>💪 BASIC</h3><div class="price">₹1,299<span style="font-size:0.9rem;">/mo</span></div><p>Gym access + Cardio</p><button class="btn-neon" style="background:transparent;">Join Now</button></div>
+        <div class="price-card"><h3>⚡ PRO</h3><div class="price">₹2,499<span style="font-size:0.9rem;">/mo</span></div><p>Personal Trainer + Diet Plan</p><button class="btn-neon" style="background:transparent;">Enroll</button></div>
+        <div class="price-card"><h3>🏆 ELITE</h3><div class="price">₹4,999<span style="font-size:0.9rem;">/3 mo</span></div><p>Unlimited + Steam + Group Classes</p><button class="btn-neon" style="background:transparent;">Claim Offer</button></div>
+    </div>
+</section>
+
+<!-- Trainer Profiles -->
+<section id="trainers" data-aos="fade-up">
+    <h2 class="section-title">Elite Certified Trainers</h2>
+    <div class="card-grid">
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=200&h=200&fit=crop" alt="Trainer Rohit Sharma">
+            <h3>Rohit Sharma</h3>
+            <p>Strength & Conditioning | 8+ Years</p>
+            <i class="fas fa-certificate" style="color:#00ff9d;"></i> K11 Certified
+        </div>
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=200&h=200&fit=crop" alt="Trainer Neha Kapoor">
+            <h3>Neha Kapoor</h3>
+            <p>Weight Loss Expert | Transformation Queen</p>
+            <i class="fas fa-certificate"></i> ACE Certified
+        </div>
+        <div class="trainer-card">
+            <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=200&h=200&fit=crop" alt="Trainer Vikram Rathore">
+            <h3>Vikram Rathore</h3>
+            <p>Bodybuilding & Powerlifting | Mr. India 2019</p>
+        </div>
+    </div>
+</section>
+
+<!-- Transformation Gallery -->
+<section id="transform" data-aos="fade-up">
+    <h2 class="section-title">Real Transformations</h2>
+    <div class="trans-gallery">
+        <!-- Transformation 1: Male weight loss -->
+        <div class="before-after">
+            <div class="before">
+                <img src="https://images.pexels.com/photos/3757954/pexels-photo-3757954.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Before transformation - overweight man">
+                <h4>BEFORE</h4>
+            </div>
+            <div class="after">
+                <img src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="After transformation - fit muscular man">
+                <h4>AFTER</h4>
+            </div>
+        </div>
+        <!-- Transformation 2: Female transformation -->
+        <div class="before-after">
+            <div class="before">
+                <img src="https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Before transformation - woman before fitness">
+                <h4>BEFORE</h4>
+            </div>
+            <div class="after">
+                <img src="https://images.pexels.com/photos/3769987/pexels-photo-3769987.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="After transformation - fit woman athlete">
+                <h4>AFTER</h4>
+            </div>
+        </div>
+        <!-- Transformation 3: Dramatic body change -->
+        <div class="before-after">
+            <div class="before">
+                <img src="https://images.pexels.com/photos/260447/pexels-photo-260447.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="Before - out of shape">
+                <h4>BEFORE</h4>
+            </div>
+            <div class="after">
+                <img src="https://images.pexels.com/photos/260352/pexels-photo-260352.jpeg?auto=compress&cs=tinysrgb&w=600&h=450&fit=crop" alt="After - shredded physique">
+                <h4>AFTER</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Slider -->
+<section data-aos="fade-up">
+    <h2 class="section-title">Success Stories 💯</h2>
+    <div class="swiper testimonial-swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><div class="testimonial-card"><i class="fas fa-quote-left" style="color:#00ff9d; font-size:2rem;"></i><p style="margin:1rem 0;">"Lost 18kg in 4 months! IronFist gave me discipline & killer results."</p><h4>- Arjun Mehta</h4><div>⭐⭐⭐⭐⭐</div></div></div>
+            <div class="swiper-slide"><div class="testimonial-card"><i class="fas fa-quote-left" style="color:#00ff9d; font-size:2rem;"></i><p style="margin:1rem 0;">"Trainers are next level. Diet plans with Indian food made it sustainable."</p><h4>- Priya Singh</h4><div>⭐⭐⭐⭐⭐</div></div></div>
+            <div class="swiper-slide"><div class="testimonial-card"><i class="fas fa-quote-left" style="color:#00ff9d; font-size:2rem;"></i><p style="margin:1rem 0;">"Affordable & best atmosphere. 1000+ transformations are real."</p><h4>- Karan Verma</h4><div>⭐⭐⭐⭐⭐</div></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+<!-- Workout Programs -->
+<section data-aos="fade-up">
+    <h2 class="section-title">Explosive Workout Programs</h2>
+    <div class="card-grid">
+        <div class="workout-card"><i class="fas fa-fire" style="font-size:2rem; color:#ff3a5e;"></i><h3>HIIT Blast</h3><p>20-min fat incinerator | Max Calorie Burn</p></div>
+        <div class="workout-card"><i class="fas fa-dumbbell" style="font-size:2rem;"></i><h3>Powerlifting 101</h3><p>Squat, Bench, Deadlift | Strength Focus</p></div>
+        <div class="workout-card"><i class="fas fa-heartbeat" style="font-size:2rem;"></i><h3>Functional Strength</h3><p>Kettlebell & Bodyweight | Athletic Performance</p></div>
+    </div>
+</section>
+
+<!-- Diet Plans Indian Food -->
+<section data-aos="fade-up">
+    <h2 class="section-title">Desi Diet Plans 🇮🇳</h2>
+    <div class="card-grid">
+        <div class="diet-card"><h3>🥗 Veg Muscle Fuel</h3><p>Paneer, Soya Chunks, Roti, Moong Dal, Besan Chilla, High protein salad with Rajma</p></div>
+        <div class="diet-card"><h3>🍗 Non-Veg Beast Mode</h3><p>Egg Whites, Grilled Chicken Breast, Fish Curry, Brown Rice, Sprouts</p></div>
+        <div class="diet-card"><h3>🥑 Keto Desi Style</h3><p>Ghee, Paneer Butter Masala, Cauliflower Rice, Almonds, Low-carb Palak Paneer</p></div>
+    </div>
+</section>
+
+<!-- BMI Calculator -->
+<section data-aos="fade-up">
+    <h2 class="section-title">BMI Calculator</h2>
+    <div class="bmi-box">
+        <input type="number" id="height" placeholder="Height (cm)" step="1">
+        <input type="number" id="weight" placeholder="Weight (kg)" step="0.1">
+        <button id="calcBmi">Calculate BMI</button>
+        <p id="bmiResult" style="margin-top: 1rem; font-weight:bold;"></p>
+    </div>
+</section>
+
+<!-- Offers Banner -->
+<section data-aos="flip-up">
+    <div class="offer-banner">
+        <h2><i class="fas fa-tag"></i> 🔥 LIMITED OFFER: 40% OFF on Annual Membership</h2>
+        <p style="margin:1rem 0;">First 50 members get free diet chart + gym bag + 2 PT sessions. Use code: IRON40</p>
+        <a href="#lead-form" class="btn-solid" style="background:black; color:white; border:none;">Claim Now →</a>
+    </div>
+</section>
+
+<!-- Video Section -->
+<section data-aos="fade-up">
+    <h2 class="section-title">Motivation 🔥 Gym Vibe</h2>
+    <div style="max-width: 800px; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: 0 0 20px rgba(0,255,157,0.2);">
+        <iframe width="100%" height="400" src="https://www.youtube.com/embed/ZXsQAXx_ao0?autoplay=0&mute=0" title="Gym Motivation" frameborder="0" allowfullscreen></iframe>
+    </div>
+</section>
+
+<!-- Success Stories Extra -->
+<section data-aos="fade-up">
+    <h2 class="section-title">Real Success Stories</h2>
+    <div class="card-grid">
+        <div class="story-card"><i class="fas fa-trophy" style="color: gold; font-size:2rem;"></i><h3 style="margin:1rem 0;">Rajesh Nair</h3><p>Lost 22kg in 6 months, now a certified fitness coach at IronFist.</p></div>
+        <div class="story-card"><i class="fas fa-chart-line" style="color: #00ff9d; font-size:2rem;"></i><h3 style="margin:1rem 0;">Simran Kaur</h3><p>From 85kg to 62kg, transformed her lifestyle and now leads women's batch.</p></div>
+        <div class="story-card"><i class="fas fa-heart" style="color: #ff3a5e; font-size:2rem;"></i><h3 style="margin:1rem 0;">Akash Yadav</h3><p>Reversed diabetes with diet & training at IronFist. No more medication!</p></div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section data-aos="fade-up">
+    <h2 class="section-title">FAQs</h2>
+    <div class="faq-container">
+        <div class="faq-item"><div class="faq-question">🏋️ Do you have female trainers? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, we have 6+ dedicated female coaches and a separate women's only section with all equipment.</div></div>
+        <div class="faq-item"><div class="faq-question">🍛 Are diet plans suitable for Indian food? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">100% desi meals – roti, dal, sabzi, eggs, paneer, chicken customized to your macros.</div></div>
+        <div class="faq-item"><div class="faq-question">💰 EMI options available? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, zero-cost EMI on 3/6/12 months memberships via all major credit cards & UPI.</div></div>
+        <div class="faq-item"><div class="faq-question">📍 Where is the gym located? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Delhi NCR (Connaught Place, Noida) & Mumbai (Andheri, Bandra). Check map below.</div></div>
+        <div class="faq-item"><div class="faq-question">⏰ What are the timings? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">5:00 AM to 11:00 PM, open all 365 days. Come anytime!</div></div>
+    </div>
+</section>
+
+<!-- Lead Form -->
+<section id="lead-form" data-aos="fade-up">
+    <h2 class="section-title">Claim Your FREE Trial Pass</h2>
+    <div class="contact-form" style="max-width: 600px; margin: 0 auto;">
+        <form id="leadForm">
+            <input type="text" id="leadName" placeholder="Full Name" required>
+            <input type="tel" id="leadPhone" placeholder="WhatsApp Number" required>
+            <input type="email" id="leadEmail" placeholder="Email ID">
+            <button type="submit" style="background:#00ff9d; color:black; font-weight:800;">Get Free Trial →</button>
+        </form>
+        <p id="leadMsg" style="margin-top:12px; text-align:center;"></p>
+    </div>
+</section>
+
+<!-- Contact Form & Map -->
+<section id="contact" data-aos="fade-up">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-map-grid">
+        <div class="contact-form">
+            <h3>Quick Query</h3>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name">
+                <input type="email" id="email" placeholder="Email Address">
+                <textarea rows="3" placeholder="Tell us about your fitness goals..."></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        <div>
+            <h3>Visit Our Gym</h3>
+            <iframe src="https://maps.google.com/maps?q=Connaught%20Place%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+            <p style="margin-top: 12px; color: #00ff9d;">📍 Connaught Place, New Delhi - Main Branch</p>
+            <p style="margin-top: 5px; color: #ccc;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp: +91 7897464377</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>🔥 IronFist Gym - Body Banao, Confidence Badhao | #BeastMode | Follow us on Instagram @ironfistindia</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">© 2025 IronFist Fitness | India's #1 Transformation Hub</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 80 });
+
+    // BMI Calculator
+    document.getElementById('calcBmi')?.addEventListener('click', function() {
+        let h = parseFloat(document.getElementById('height').value);
+        let w = parseFloat(document.getElementById('weight').value);
+        let resultP = document.getElementById('bmiResult');
+        if (!h || !w || h <= 0 || w <= 0) { resultP.innerText = "⚠️ Enter valid height & weight"; return; }
+        let bmi = w / ((h / 100) * (h / 100));
+        let category = "";
+        if (bmi < 18.5) category = "Underweight 💪 Time to bulk with desi ghee & protein!";
+        else if (bmi < 24.9) category = "Normal 🔥 Perfect shape! Maintain with IronFist.";
+        else if (bmi < 29.9) category = "Overweight 🏋️ Join our shred program now!";
+        else category = "Obese 🔥 Aggressive transformation plan available!";
+        resultP.innerHTML = `BMI: ${bmi.toFixed(1)} — ${category}`;
+    });
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            let ans = q.nextElementSibling;
+            ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+            q.querySelector('i').classList.toggle('fa-chevron-up');
+        });
+    });
+
+    // Lead Form
+    const leadForm = document.getElementById('leadForm');
+    if (leadForm) {
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let name = document.getElementById('leadName').value.trim();
+            let phone = document.getElementById('leadPhone').value.trim();
+            if (name && phone) {
+                document.getElementById('leadMsg').innerHTML = '✅ Thanks ' + name + '! Our team will contact you on WhatsApp within 2 hours for FREE trial pass. 💪';
+                leadForm.reset();
+            } else {
+                document.getElementById('leadMsg').innerHTML = '❌ Please fill name & phone number.';
+            }
+        });
+    }
+
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('🔥 Message sent! Our fitness expert will reach out within 24 hours.');
+            contactForm.reset();
+        });
+    }
+
+    // Swiper
+    new Swiper('.testimonial-swiper', {
+        loop: true,
+        autoplay: { delay: 3800, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        slidesPerView: 1,
+        breakpoints: { 768: { slidesPerView: 2 } }
+    });
+
+    // Smooth scroll with offset for fixed header
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === "#") return;
+            const target = document.querySelector(targetId);
+            if (target) {
+                e.preventDefault();
+                const headerOffset = 70;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+        });
+    });
+</script>
+</body>
+</html>
